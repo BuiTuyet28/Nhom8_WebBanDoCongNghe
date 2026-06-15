@@ -1075,6 +1075,10 @@ img {
     text-transform: uppercase;
 }
 
+.karl-projects-menu {
+    margin-bottom: 35px;
+}
+
 .portfolio-menu > .btn:focus,
 .portfolio-menu > .btn.active {
     color: #3a3a3a;

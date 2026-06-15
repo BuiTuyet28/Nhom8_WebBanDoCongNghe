@@ -26,12 +26,12 @@
             <?php
                 $loaisanphams = DP::run_query("select * from loaisanphams where da_xoa = 0",[],2);
             ?>
-            <div class="karl-projects-menu mb-100">
+            <div class="karl-projects-menu">
                 <div class="text-center portfolio-menu">
                 <?php
-                    foreach($loaisanphams as $loaisanpham) {
+                    foreach($loaisanphams as $index => $loaisanpham) {
                 ?>
-                    <button class="btn active" data-filter=".<?=$loaisanpham["id"];?>a"><?=$loaisanpham["ten_loai_san_pham"];?></button>
+                    <button class="btn <?php echo $index === 0 ? 'active' : ''; ?>" data-filter=".<?=$loaisanpham["id"];?>a"><?=$loaisanpham["ten_loai_san_pham"];?></button>
                 <?php
                     }
                 ?>
@@ -41,6 +41,8 @@
             <div class="container">
                 <div class="row karl-new-arrivals">
                     <?php
+                        $totalSearchResults = 0;
+
                         foreach($loaisanphams as $loaisanpham) {
                             if($keyword != "") {
                                 $sanphams = DP::run_query(
@@ -57,9 +59,10 @@
                             }
                             
                             foreach($sanphams as $sanpham) {
+                                $totalSearchResults++;
                     ?>
                                 <!-- Single gallery Item Start -->
-                                <div class="col-12 col-sm-6 col-md-4 single_gallery_item <?php echo $loaisanpham["id"];?>a wow fadeInUpBig" data-wow-delay="0.2s">
+                                <div class="col-12 col-sm-6 col-md-4 single_gallery_item <?php echo $loaisanpham["id"];?>a">
                                     <!-- Product Image -->
                                     <div class="product-img">
                                         <img src=<?php echo 'admin/'._DIR_['IMG']['ADMINS'].'product/'.$sanpham["hinh_anh"];?> alt="">
@@ -104,6 +107,12 @@
                         }
                     ?>
                 </div>
+                <?php if($keyword !== "" && $totalSearchResults === 0) { ?>
+                    <div class="alert alert-warning text-center mb-5" role="alert">
+                        Không tìm thấy sản phẩm phù hợp với từ khóa
+                        <strong><?php echo htmlspecialchars($keyword, ENT_QUOTES, 'UTF-8'); ?></strong>.
+                    </div>
+                <?php } ?>
             </div>
         </section>
         <!-- ****** New Arrivals Area End ****** -->

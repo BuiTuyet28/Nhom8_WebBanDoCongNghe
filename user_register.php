@@ -41,7 +41,7 @@
         // kiem tra confirm_password
         if(empty(trim($_POST["confirm_password"]))){
             $confirm_pass_err = "Vui lòng không để trống xác nhận mật khẩu.";
-        } elseif(empty($pass_err) && ($pass != trim($_POST["password"]))){
+        } elseif(empty($pass_err) && ($pass != trim($_POST["confirm_password"]))){
             $confirm_pass_err = "Bạn xác nhận mật khẩu không đúng với mật khẩu bạn nhập.";
         }
 

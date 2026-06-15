@@ -1,4 +1,11 @@
 # do-an-website-ban-hang-cong-nghe-php-mysql
+
+## Install and run tests
+
+```bash
+composer install
+composer test
+```
 - Đồ án website bán đồ dùng công nghệ (điện thoại, máy tính , đồng hồ) sử dụng ngôn ngữ lập trình web php và hệ quản trị cơ sở dữ liệu mysql.  
 - Thông tin chung về đồ án:
   - Ngôn ngữ: php, html, css, javascript.

@@ -4,7 +4,7 @@
         if(!empty($register_err)){
     ?>
             <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                <?php echo $login_err; ?>
+                <?php echo $register_err; ?>
                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
